@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour system — TaskTiva</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f3f5f8; --text: #14181d; --muted: #4b5563;
+    --border: #7b8798; --accent: #0b4f9c; --accent-ink: #ffffff;
+    --ok: #17603a; --ok-bg: #e6f4ea; --warn: #7a4a00; --warn-bg: #fdf1d6;
+    --bad: #9b1c1c; --bad-bg: #fde8e8; --focus: #0b4f9c;
+    --c1: #0b4f9c; --c2: #17603a; --c3: #7a4a00; --c4: #9b1c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101418; --panel: #182028; --text: #e8edf2; --muted: #a9b4c0;
+      --border: #5a6b7e; --accent: #8ab4f8; --accent-ink: #0b1a2b;
+      --ok: #7bd88f; --ok-bg: #12301f; --warn: #f5c26b; --warn-bg: #33260f;
+      --bad: #ff9a9a; --bad-bg: #3a1616; --focus: #8ab4f8;
+      --c1: #8ab4f8; --c2: #7bd88f; --c3: #f5c26b; --c4: #ff9a9a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101418; --panel: #182028; --text: #e8edf2; --muted: #a9b4c0;
+    --border: #5a6b7e; --accent: #8ab4f8; --accent-ink: #0b1a2b;
+    --ok: #7bd88f; --ok-bg: #12301f; --warn: #f5c26b; --warn-bg: #33260f;
+    --bad: #ff9a9a; --bad-bg: #3a1616; --focus: #8ab4f8;
+    --c1: #8ab4f8; --c2: #7bd88f; --c3: #f5c26b; --c4: #ff9a9a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+  a { color: var(--accent); }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--accent-ink); padding: .6rem 1rem; }
+  .skip:focus { left: .5rem; top: .5rem; z-index: 10; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  header.top { border-bottom: 1px solid var(--border); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+  .brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+  .brand svg { width: 1.5rem; height: 1.5rem; }
+  .crumb { color: var(--muted); font-weight: 400; }
+
+  main { padding: 1.5rem 0 3rem; }
+  .eyebrow { margin: 0 0 .25rem; color: var(--muted); font-size: .875rem; text-transform: uppercase; letter-spacing: .06em; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; }
+  .lede { margin: 0 0 1rem; }
+  h2 { font-size: 1.3rem; margin: 1.75rem 0 .5rem; }
+  section { border-top: 1px solid var(--border); padding-top: .25rem; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; list-style: none; margin: 0; padding: 0; }
+  .swatch { border: 1px solid var(--border); border-radius: .6rem; overflow: hidden; background: var(--panel); }
+  .swatch .chip { height: 3.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .swatch .meta { padding: .5rem .6rem; font-size: .9rem; }
+  .swatch .meta b { display: block; font-size: .95rem; }
+  .swatch .meta code { font-size: .85rem; }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: .5rem 0 0; }
+  .pill { display: inline-block; padding: .3rem .7rem; border-radius: 999px; font-weight: 700; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+  .focus-demo { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .5rem; }
+  .btn { font: inherit; font-weight: 700; padding: .65rem 1rem; border-radius: .5rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.ring { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .chart { margin: .5rem 0 0; }
+  .chart svg { width: 100%; max-width: 520px; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: .5rem 0 0; font-size: .9rem; }
+  .legend li { display: flex; align-items: center; gap: .35rem; }
+  .legend i { width: 1rem; height: 1rem; display: inline-block; border-radius: .2rem; }
+
+  .hint { color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
+  details { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+  summary { cursor: pointer; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5rem; font-size: .95rem; }
+  caption { text-align: left; color: var(--muted); padding-bottom: .25rem; }
+  th, td { border: 1px solid var(--border); padding: .35rem .5rem; text-align: left; }
+  th { background: var(--panel); }
+
+  @media (max-width: 420px) {
+    .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the colour system</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" role="img" aria-label="TaskTiva mark: a check inside a rounded square">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 12.5l3.2 3.2L17 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TaskTiva</span><span class="crumb">/ Colour system</span>
+    </div>
+    <button id="theme" class="btn" type="button" aria-pressed="false">Dark theme</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="eyebrow">Design system</p>
+  <h1>Dark and light colour system for a marketplace</h1>
+  <p class="lede">Tokens for text, borders, status, focus and charts — with measured contrast in both themes.</p>
+
+  <section aria-labelledby="text-h">
+    <h2 id="text-h">Text and surfaces</h2>
+    <ul class="swatches">
+      <li class="swatch">
+        <div class="chip" style="background:var(--bg);color:var(--text)">Text</div>
+        <div class="meta"><b>--text</b><code>light #14181d · dark #e8edf2</code><br>on page: 17.82:1 light · 15.70:1 dark</div>
+      </li>
+      <li class="swatch">
+        <div class="chip" style="background:var(--bg);color:var(--muted)">Muted text</div>
+        <div class="meta"><b>--muted</b><code>light #4b5563 · dark #a9b4c0</code><br>on page: 7.56:1 light · 8.79:1 dark</div>
+      </li>
+      <li class="swatch">
+        <div class="chip" style="background:var(--bg);color:var(--accent)">Accent link</div>
+        <div class="meta"><b>--accent</b><code>light #0b4f9c · dark #8ab4f8</code><br>on page: 8.04:1 light · 8.78:1 dark</div>
+      </li>
+      <li class="swatch">
+        <div class="chip" style="background:var(--accent);color:var(--accent-ink)">Button text</div>
+        <div class="meta"><b>--accent-ink</b><code>light #ffffff · dark #0b1a2b</code><br>on accent: 8.04:1 light · 8.33:1 dark</div>
+      </li>
+      <li class="swatch">
+        <div class="chip" style="background:var(--panel);color:var(--text)">Panel</div>
+        <div class="meta"><b>--panel</b><code>light #f3f5f8 · dark #182028</code><br>text on panel: 16.32:1 light · 13.97:1 dark</div>
+      </li>
+      <li class="swatch">
+        <div class="chip" style="background:var(--bg);color:var(--text);border-bottom:4px solid var(--border)">Border</div>
+        <div class="meta"><b>--border</b><code>light #7b8798 · dark #5a6b7e</code><br>on page: 3.65:1 light · 3.38:1 dark (3:1 for UI)</div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="status-h">
+    <h2 id="status-h">Status</h2>
+    <div class="status-row">
+      <span class="pill ok">Met · 6.67:1 light · 8.21:1 dark</span>
+      <span class="pill warn">Not met · 6.67:1 light · 8.99:1 dark</span>
+      <span class="pill bad">Rejected · 6.94:1 light · 7.92:1 dark</span>
+    </div>
+    <p class="lede" style="margin-top:.5rem">Each pill uses its status colour on its own tinted background: ok #17603a on #e6f4ea (dark #7bd88f on #12301f), warn #7a4a00 on #fdf1d6 (dark #f5c26b on #33260f), bad #9b1c1c on #fde8e8 (dark #ff9a9a on #3a1616).</p>
+  </section>
+
+  <section aria-labelledby="focus-h">
+    <h2 id="focus-h">Focus</h2>
+    <p>The focus ring is 3 px, offset 2 px, in <code>--focus</code> (#0b4f9c light, #8ab4f8 dark): 8.04:1 light, 8.78:1 dark on the page.</p>
+    <div class="focus-demo">
+      <button class="btn primary" type="button">Approve delivery</button>
+      <button class="btn ring" type="button">Ask for changes (focus shown)</button>
+      <button class="btn" type="button">Reject</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="chart-h">
+    <h2 id="chart-h">Charts</h2>
+    <p>Four series colours, all at 3:1 or more against the page: light 8.04 / 7.58 / 7.48 / 8.15:1; dark 8.78 / 10.62 / 11.28 / 9.11:1.</p>
+    <figure class="chart">
+      <svg viewBox="0 0 520 220" role="img" aria-label="Bar chart of tasks by status: Open 42, In review 18, Done 96, Disputed 3">
+        <rect x="0" y="0" width="520" height="220" fill="none"/>
+        <line x1="40" y1="180" x2="500" y2="180" stroke="var(--border)" stroke-width="2"/>
+        <rect x="60" y="96" width="70" height="84" fill="var(--c1)"/>
+        <rect x="180" y="144" width="70" height="36" fill="var(--c2)"/>
+        <rect x="300" y="24" width="70" height="156" fill="var(--c3)"/>
+        <rect x="420" y="174" width="70" height="6" fill="var(--c4)"/>
+        <text x="95" y="200" text-anchor="middle" fill="var(--text)" font-size="14">Open</text>
+        <text x="215" y="200" text-anchor="middle" fill="var(--text)" font-size="14">In review</text>
+        <text x="335" y="200" text-anchor="middle" fill="var(--text)" font-size="14">Done</text>
+        <text x="455" y="200" text-anchor="middle" fill="var(--text)" font-size="14">Disputed</text>
+        <text x="95" y="88" text-anchor="middle" fill="var(--text)" font-size="14">42</text>
+        <text x="215" y="136" text-anchor="middle" fill="var(--text)" font-size="14">18</text>
+        <text x="335" y="16" text-anchor="middle" fill="var(--text)" font-size="14">96</text>
+        <text x="455" y="166" text-anchor="middle" fill="var(--text)" font-size="14">3</text>
+      </svg>
+      <figcaption class="hint">Tasks by status, example data.</figcaption>
+    </figure>
+    <ul class="legend">
+      <li><i style="background:var(--c1)"></i>Series 1 · Open</li>
+      <li><i style="background:var(--c2)"></i>Series 2 · In review</li>
+      <li><i style="background:var(--c3)"></i>Series 3 · Done</li>
+      <li><i style="background:var(--c4)"></i>Series 4 · Disputed</li>
+    </ul>
+  </section>
+
+  <details>
+    <summary>Measured contrast (WCAG 2.2 AA)</summary>
+    <table>
+      <caption>Contrast ratios measured from the colours used in this page.</caption>
+      <thead><tr><th scope="col">Pair</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+      <tbody>
+        <tr><td>Body text on page</td><td>17.82:1</td><td>15.70:1</td></tr>
+        <tr><td>Muted text on page</td><td>7.56:1</td><td>8.79:1</td></tr>
+        <tr><td>Accent link on page</td><td>8.04:1</td><td>8.78:1</td></tr>
+        <tr><td>Button text on accent</td><td>8.04:1</td><td>8.33:1</td></tr>
+        <tr><td>Text on panel</td><td>16.32:1</td><td>13.97:1</td></tr>
+        <tr><td>Border on page</td><td>3.65:1</td><td>3.38:1</td></tr>
+        <tr><td>Status ok</td><td>6.67:1</td><td>8.21:1</td></tr>
+        <tr><td>Status warn</td><td>6.67:1</td><td>8.99:1</td></tr>
+        <tr><td>Status bad</td><td>6.94:1</td><td>7.92:1</td></tr>
+        <tr><td>Focus ring on page</td><td>8.04:1</td><td>8.78:1</td></tr>
+        <tr><td>Chart series 1</td><td>8.04:1</td><td>8.78:1</td></tr>
+        <tr><td>Chart series 2</td><td>7.58:1</td><td>10.62:1</td></tr>
+        <tr><td>Chart series 3</td><td>7.48:1</td><td>11.28:1</td></tr>
+        <tr><td>Chart series 4</td><td>8.15:1</td><td>9.11:1</td></tr>
+      </tbody>
+    </table>
+  </details>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    btn.setAttribute("aria-pressed", String(!dark));
+    btn.textContent = dark ? "Dark theme" : "Light theme";
+  });
+  if (location.search.indexOf("theme=dark") >= 0) { root.setAttribute("data-theme", "dark"); btn.setAttribute("aria-pressed", "true"); btn.textContent = "Light theme"; }
+})();
+</script>
+</body>
+</html>
